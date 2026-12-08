@@ -344,3 +344,157 @@ assert results["Date"].nunique() == 132
 assert (results["Trading Cost"] >= 0).all()
 
 print("\nAll portfolio validation checks passed.")
+# ----------------------------------------
+# 9. INVESTOR UTILITY AND RISK AVERSION
+# ----------------------------------------
+
+risk_aversion_levels = [1, 3, 5, 10]
+
+utility_results = []
+
+for strategy, group in results.groupby("Portfolio"):
+
+    annual_mean = group["Net Return"].mean() * 12
+
+    annual_variance = group["Net Return"].var() * 12
+
+    annual_volatility = np.sqrt(annual_variance)
+
+    for A in risk_aversion_levels:
+
+        certainty_equivalent = (
+            annual_mean
+            - 0.5 * A * annual_variance
+        )
+
+        utility_results.append({
+
+            "Portfolio": strategy,
+
+            "Risk Aversion": A,
+
+            "Annualized Mean Return (%)":
+                annual_mean * 100,
+
+            "Annualized Volatility (%)":
+                annual_volatility * 100,
+
+            "Certainty Equivalent Return (%)":
+                certainty_equivalent * 100
+
+        })
+
+utility_table = pd.DataFrame(utility_results)
+
+utility_table["Rank"] = utility_table.groupby(
+    "Risk Aversion"
+)["Certainty Equivalent Return (%)"].rank(
+    ascending=False,
+    method="min"
+).astype(int)
+
+utility_table = utility_table.sort_values(
+    ["Risk Aversion", "Rank"]
+)
+
+utility_table.to_csv(
+    tables / "investor_utility.csv",
+    index=False
+)
+
+print("\nInvestor Utility Analysis:")
+print(utility_table.round(3).to_string(index=False))
+
+# ----------------------------------------
+# 10. RISK REDUCTION RELATIVE TO SPY
+# ----------------------------------------
+
+risk_comparison = performance.copy()
+
+spy_volatility = performance.loc[
+    "SPY Benchmark",
+    "Annualized Volatility (%)"
+]
+
+spy_return = performance.loc[
+    "SPY Benchmark",
+    "Net Annualized Return (%)"
+]
+
+spy_drawdown = performance.loc[
+    "SPY Benchmark",
+    "Maximum Drawdown (%)"
+]
+
+risk_comparison["Risk Reduction vs SPY (%)"] = (
+
+    (spy_volatility -
+     risk_comparison["Annualized Volatility (%)"])
+
+    / spy_volatility * 100
+)
+
+risk_comparison["Return Difference vs SPY (pp)"] = (
+
+    risk_comparison["Net Annualized Return (%)"]
+
+    - spy_return
+)
+
+risk_comparison["Drawdown Improvement vs SPY (pp)"] = (
+
+    risk_comparison["Maximum Drawdown (%)"]
+
+    - spy_drawdown
+)
+
+risk_comparison.index.name = "Portfolio"
+
+risk_comparison.to_csv(
+    tables / "risk_reduction_comparison.csv"
+)
+
+print("\nRisk Reduction Relative to SPY:")
+print(risk_comparison.round(3).to_string())
+
+# ----------------------------------------
+# 11. ADDITIONAL VALIDATION
+# ----------------------------------------
+
+assert len(utility_table) == 20
+
+assert utility_table[
+    "Certainty Equivalent Return (%)"
+].notna().all()
+
+assert np.isclose(
+    risk_comparison.loc[
+        "SPY Benchmark",
+        "Risk Reduction vs SPY (%)"
+    ],
+    0
+)
+
+optimized_weights = weights[
+    weights["Portfolio"].isin([
+        "Minimum Variance",
+        "Maximum Sharpe"
+    ])
+]
+
+assert (
+    optimized_weights[assets] <= MAX_WEIGHT + 1e-8
+).all().all()
+
+assert results.groupby("Portfolio").size().eq(132).all()
+
+assert np.isfinite(
+    results[["Gross Return", "Net Return"]]
+).all().all()
+
+assert not results.duplicated(
+    subset=["Date", "Portfolio"]
+).any()
+
+print("\nAdditional validation checks passed.")
+
