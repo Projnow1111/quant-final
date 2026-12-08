@@ -349,5 +349,61 @@ plt.savefig(
 )
 
 plt.close()
+# ----------------------------------------
+# 10. INVESTOR UTILITY VISUALIZATION
+# ----------------------------------------
+
+utility = pd.read_csv(
+    tables / "investor_utility.csv"
+)
+
+utility_pivot = utility.pivot(
+    index="Risk Aversion",
+    columns="Portfolio",
+    values="Certainty Equivalent Return (%)"
+)
+
+ax = utility_pivot.plot(
+    figsize=(11, 7),
+    marker="o",
+    linewidth=2
+)
+
+ax.set_title(
+    "Portfolio Utility Across Risk-Aversion Levels"
+)
+
+ax.set_xlabel(
+    "Risk-Aversion Coefficient"
+)
+
+ax.set_ylabel(
+    "Annualized Certainty Equivalent Return (%)"
+)
+
+ax.set_xticks([1, 3, 5, 10])
+
+ax.axhline(
+    0,
+    color="black",
+    linewidth=0.8
+)
+
+ax.grid(alpha=0.3)
+
+ax.legend(title="Portfolio")
+
+plt.tight_layout()
+
+plt.savefig(
+    figures / "investor_utility.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
+
+print("Investor utility visualization completed.")
+
 
 print("Robustness visualizations completed.")
