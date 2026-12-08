@@ -155,3 +155,199 @@ plt.savefig(
 plt.close()
 
 print("All four figures generated successfully.")
+
+# ----------------------------------------
+# 6. TRANSACTION COST SENSITIVITY
+# ----------------------------------------
+
+costs = pd.read_csv(
+    tables / "transaction_cost_sensitivity.csv"
+)
+
+cost_pivot = costs.pivot(
+    index="Transaction Cost (bps)",
+    columns="Portfolio",
+    values="Sharpe Ratio"
+)
+
+ax = cost_pivot.plot(
+    figsize=(11, 7),
+    marker="o"
+)
+
+ax.set_title(
+    "Sharpe Ratio Sensitivity to Trading Costs"
+)
+
+ax.set_xlabel("Transaction Cost (Basis Points)")
+ax.set_ylabel("Net Sharpe Ratio")
+ax.grid(alpha=0.3)
+
+plt.tight_layout()
+
+plt.savefig(
+    figures / "transaction_cost_sensitivity.png",
+    dpi=300
+)
+
+plt.close()
+
+# ----------------------------------------
+# 7. ESTIMATION WINDOW SENSITIVITY
+# ----------------------------------------
+
+windows = pd.read_csv(
+    tables / "estimation_window_sensitivity.csv"
+)
+
+window_pivot = windows.pivot(
+    index="Estimation Window (Months)",
+    columns="Portfolio",
+    values="Sharpe Ratio"
+)
+
+ax = window_pivot.plot(
+    figsize=(11, 7),
+    marker="o"
+)
+
+ax.set_title(
+    "Portfolio Sensitivity to Estimation Window"
+)
+
+ax.set_xlabel("Estimation Window (Months)")
+ax.set_ylabel("Net Sharpe Ratio")
+
+ax.set_xticks([36, 60, 84])
+
+ax.grid(alpha=0.3)
+
+plt.tight_layout()
+
+plt.savefig(
+    figures / "estimation_window_sensitivity.png",
+    dpi=300
+)
+
+plt.close()
+
+# ----------------------------------------
+# 8. MARKET STRESS PERFORMANCE
+# ----------------------------------------
+
+stress = pd.read_csv(
+    tables / "market_stress_analysis.csv"
+)
+
+stress_pivot = stress.pivot(
+    index="Stress Period",
+    columns="Portfolio",
+    values="Cumulative Return (%)"
+)
+
+ax = stress_pivot.plot(
+    kind="bar",
+    figsize=(12, 7)
+)
+
+ax.set_title(
+    "Portfolio Performance During Market Stress"
+)
+
+ax.set_ylabel("Cumulative Return (%)")
+ax.set_xlabel("Market Stress Period")
+
+ax.axhline(
+    0,
+    color="black",
+    linewidth=0.8
+)
+
+plt.xticks(rotation=0)
+
+ax.grid(
+    axis="y",
+    alpha=0.3
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    figures / "market_stress_analysis.png",
+    dpi=300
+)
+
+plt.close()
+
+# ----------------------------------------
+# 9. BOOTSTRAP CONFIDENCE INTERVALS
+# ----------------------------------------
+
+bootstrap = pd.read_csv(
+    tables / "bootstrap_confidence_intervals.csv"
+)
+
+sharpe_tests = bootstrap[
+    bootstrap["Test"] ==
+    "Sharpe Ratio Improvement"
+].copy()
+
+labels = (
+    sharpe_tests["Portfolio"]
+    + " vs. "
+    + sharpe_tests["Benchmark"]
+)
+
+positions = np.arange(len(sharpe_tests))
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+for i, (_, row) in enumerate(
+    sharpe_tests.iterrows()
+):
+
+    ax.hlines(
+        i,
+        row["Lower 95% CI"],
+        row["Upper 95% CI"],
+        linewidth=2
+    )
+
+    ax.scatter(
+        row["Observed Difference"],
+        i,
+        s=50
+    )
+
+ax.axvline(
+    0,
+    color="black",
+    linestyle="--"
+)
+
+ax.set_yticks(positions)
+ax.set_yticklabels(labels)
+
+ax.set_xlabel(
+    "Difference in Net Sharpe Ratio"
+)
+
+ax.set_title(
+    "Bootstrap 95% Confidence Intervals"
+)
+
+ax.grid(
+    axis="x",
+    alpha=0.3
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    figures / "bootstrap_confidence_intervals.png",
+    dpi=300
+)
+
+plt.close()
+
+print("Robustness visualizations completed.")
