@@ -13,20 +13,34 @@ price, minus one. December 2009 supplies the starting price for January 2010.
 The sample contains 192 monthly returns per ETF from January 2010 through
 December 2025. Returns in the data file are decimals, so 0.02 means 2%.
 
-## Reproduce the results
+## Reproduce the Results
 
-Run these commands from the repository root:
+Run the following commands from the repository root:
 
-    python -m pip install -r requirements.txt
-    python src/build_data.py
-    python src/summarize_etfs.py
+```bash
+python -m pip install -r requirements.txt
+python src/summarize_etfs.py
+python src/correlation_analysis.py
+python src/portfolio_analysis.py
+python src/visualize_results.py
+```
+
+The repository includes the original raw and processed financial data used in the analysis.
+
+To retrieve the source data again, run:
+
+```bash
+python src/build_data.py
+```
+
+Results are saved in the tables/ directory and visualizations are saved in the figures/ directory.
+
 
 ## Outputs
 
 - `data/raw/daily_adjusted_prices.csv` contains daily adjusted closing prices.
 - `data/processed/monthly_returns.csv` is the input for the portfolio backtests.
-- `tables/etf_summary.csv` reports each ETF's observation count, compound
-  annual growth rate, and annualized volatility. Both statistics are percentages.
+- `tables/etf_summary.csv` reports each ETF's observation count, compound annual growth rate, and annualized volatility. Both statistics are percentages.
 
 ## Validation
 
@@ -158,3 +172,21 @@ These asset classes may respond differently to economic conditions, interest rat
 - **Number of ETFs:** 9
 - **Observations per ETF:** 192
 - **Total return observations:** 1,728
+
+## Financial Visualizations
+
+### ETF Correlation Heatmap
+
+![Correlation Heatmap](figures/correlation_heatmap.png)
+
+### Cumulative Portfolio Performance
+
+![Cumulative Returns](figures/cumulative_returns.png)
+
+### Portfolio Drawdowns
+
+![Portfolio Drawdowns](figures/portfolio_drawdowns.png)
+
+### Risk-Return Comparison
+
+![Risk Return](figures/risk_return.png)
