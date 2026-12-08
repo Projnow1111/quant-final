@@ -1,0 +1,9 @@
+Test,Portfolio,Benchmark,Observed Difference,Lower 95% CI,Upper 95% CI,Units,CI Excludes Zero
+Volatility Reduction,Equal Weight,SPY Benchmark,0.06559047562643622,0.04814712746554454,0.08301436376599142,Decimal annualized volatility,True
+Volatility Reduction,Maximum Sharpe,SPY Benchmark,0.07131704912313164,0.05190069607655015,0.0944539897293128,Decimal annualized volatility,True
+Volatility Reduction,Minimum Variance,SPY Benchmark,0.09290132549713218,0.0729682479666792,0.11471151811133226,Decimal annualized volatility,True
+Volatility Reduction,Traditional 60-40,SPY Benchmark,0.053492671164240155,0.04043604487353546,0.06780012008531784,Decimal annualized volatility,True
+Sharpe Ratio Improvement,Minimum Variance,Traditional 60-40,-0.40204651931027785,-0.7672439165470872,-0.08696005239882186,Sharpe ratio,True
+Sharpe Ratio Improvement,Minimum Variance,Equal Weight,-0.17807268096357237,-0.46208614453589225,0.11578070173720274,Sharpe ratio,False
+Sharpe Ratio Improvement,Maximum Sharpe,Traditional 60-40,0.0833166501514101,-0.27625639886267506,0.3935191677603427,Sharpe ratio,False
+Sharpe Ratio Improvement,Maximum Sharpe,Equal Weight,0.3072904884981156,-0.03504881402751339,0.6605696125312172,Sharpe ratio,False
