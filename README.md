@@ -228,8 +228,3 @@ Portfolio performance is evaluated under transaction cost assumptions of 0, 5, 1
 #### Investor Utility
 
 Mean-variance certainty-equivalent returns are calculated using risk-aversion coefficients of 1, 3, 5, and 10. This allows the project to evaluate portfolio preferences across different illustrative levels of investor risk aversion.
-
-## Full Research Report
-
-The complete empirical findings, economic interpretation, practical financial applications, robustness analysis, limitations, and conclusions are available in the [Full Research Report](report.md).
-
