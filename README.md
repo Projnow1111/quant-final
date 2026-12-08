@@ -40,7 +40,6 @@ python src/build_data.py
 - `data/processed/`: Monthly ETF returns
 - `tables/`: Statistical results and portfolio performance
 - `figures/`: Financial and statistical visualizations
-- `report.md`: Complete research report
 
 All reported portfolio results are based on historical data and do not represent guaranteed future investment performance.
 
