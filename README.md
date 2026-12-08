@@ -430,42 +430,92 @@ The findings should therefore be interpreted as historical evidence rather than 
 
 ![Correlation Heatmap](figures/correlation_heatmap.png)
 
+Illustrates historical relationships between ETF returns and potential sources of diversification.
+
 ### Cumulative Portfolio Performance
 
 ![Cumulative Returns](figures/cumulative_returns.png)
+
+Compares the growth of an initial $10,000 investment across all five portfolio strategies after transaction costs.
 
 ### Portfolio Drawdowns
 
 ![Portfolio Drawdowns](figures/portfolio_drawdowns.png)
 
+Compares historical peak-to-trough portfolio losses.
+
 ### Risk-Return Comparison
 
 ![Risk Return](figures/risk_return.png)
-### Robustness and Statistical Inference
 
-To evaluate the reliability of the empirical findings, additional robustness analyses are conducted.
+Illustrates the relationship between annualized portfolio returns and annualized volatility.
 
-#### Estimation Window Sensitivity
+### Transaction Cost Sensitivity
 
-Alternative rolling estimation windows of 36, 60, and 84 months are examined to determine whether portfolio performance depends on the amount of historical data used to estimate expected returns and covariance matrices.
-All estimation windows are evaluated over the same out-of-sample testing period.
+![Transaction Cost Sensitivity](figures/transaction_cost_sensitivity.png)
 
-#### Moving-Block Bootstrap
+Evaluates the impact of increasing transaction costs on realized net Sharpe ratios.
 
-A paired moving-block bootstrap is conducted using 5,000 replications and six-month blocks of monthly portfolio returns.
-The methodology estimates individual 95% confidence intervals for differences in portfolio volatility and Sharpe ratios.
-Matched observations are resampled across portfolios to preserve contemporaneous relationships between portfolio returns. Block resampling partially preserves serial dependence within the return series.
+### Estimation Window Sensitivity
 
-A fixed random seed of 42 is used to ensure reproducibility.
+![Estimation Window Sensitivity](figures/estimation_window_sensitivity.png)
 
-#### Market Stress Analysis
+Compares portfolio performance using 36-, 60-, and 84-month estimation windows over a common testing period.
 
-Portfolio performance is evaluated during the February–March 2020 COVID-19 market decline and the 2022 monetary tightening environment. Cumulative returns and maximum drawdowns are compared to evaluate historical downside protection during these selected market environments.
+### Market Stress Analysis
 
-#### Transaction Cost Sensitivity
+![Market Stress Analysis](figures/market_stress_analysis.png)
 
-Portfolio performance is evaluated under transaction cost assumptions of 0, 5, 10, and 25 basis points per dollar traded. This analysis determines whether the potential benefits of portfolio optimization remain economically meaningful after implementation costs.
+Compares portfolio performance during the COVID-19 market decline and the 2022 monetary tightening environment.
 
-#### Investor Utility
+### Bootstrap Confidence Intervals
 
-Mean-variance certainty-equivalent returns are calculated using risk-aversion coefficients of 1, 3, 5, and 10. This allows the project to evaluate portfolio preferences across different illustrative levels of investor risk aversion.
+![Bootstrap Confidence Intervals](figures/bootstrap_confidence_intervals.png)
+
+Displays individual 95% bootstrap confidence intervals for differences in realized net Sharpe ratios.
+
+### Investor Utility and Risk Aversion
+
+![Investor Utility](figures/investor_utility.png)
+
+Compares mean-variance certainty-equivalent returns across different illustrative levels of investor risk aversion.
+
+## Statistical Outputs
+
+All statistical results are stored as CSV files to support transparency, reproducibility, and independent verification.
+
+| Output | Description |
+| --- | --- |
+| [ETF Summary](tables/etf_summary.csv) | Individual ETF returns and volatility |
+| [Correlation Matrix](tables/correlation_matrix.csv) | Pairwise ETF correlations |
+| [Covariance Matrix](tables/covariance_matrix.csv) | Annualized ETF covariance matrix |
+| [Portfolio Performance](tables/portfolio_performance.csv) | Portfolio performance and risk metrics |
+| [Portfolio Returns](tables/portfolio_returns.csv) | Monthly gross and net portfolio returns |
+| [Portfolio Weights](tables/portfolio_weights.csv) | Monthly portfolio allocations |
+| [Risk Reduction Comparison](tables/risk_reduction_comparison.csv) | Risk reduction relative to SPY |
+| [Investor Utility](tables/investor_utility.csv) | Certainty-equivalent returns and portfolio rankings |
+| [Transaction Cost Sensitivity](tables/transaction_cost_sensitivity.csv) | Performance under alternative trading costs |
+| [Transaction Cost Impact](tables/transaction_cost_impact.csv) | Changes in returns and Sharpe ratios due to costs |
+| [Estimation Window Sensitivity](tables/estimation_window_sensitivity.csv) | Performance under alternative estimation windows |
+| [Bootstrap Confidence Intervals](tables/bootstrap_confidence_intervals.csv) | Statistical uncertainty surrounding performance differences |
+| [Market Stress Analysis](tables/market_stress_analysis.csv) | Portfolio performance during selected stress periods |
+
+## Repository Organization
+
+| Directory | Purpose |
+| --- | --- |
+| `src/` | Python data collection and quantitative analysis scripts |
+| `data/raw/` | Original historical adjusted closing prices |
+| `data/processed/` | Processed monthly ETF returns |
+| `tables/` | Statistical results and portfolio performance outputs |
+| `figures/` | Financial and statistical visualizations |
+
+## Version Control and Reproducibility
+
+GitHub is used to maintain version control and store all project scripts, documentation, financial data, statistical outputs, tables, and figures.
+
+Python dependencies are documented in `requirements.txt`.
+
+The repository includes the original input data used in the analysis, allowing the statistical results and visualizations to be reproduced without retrieving the historical financial data again.
+
+The economic and financial interpretation of the empirical findings is provided in the separately submitted written research report.
