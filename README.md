@@ -22,18 +22,28 @@ python -m pip install -r requirements.txt
 python src/summarize_etfs.py
 python src/correlation_analysis.py
 python src/portfolio_analysis.py
+python src/robustness_analysis.py
 python src/visualize_results.py
 ```
 
-The repository includes the original raw and processed financial data used in the analysis.
+The repository contains the original raw and processed financial data used in the analysis.
 
-To retrieve the source data again, run:
+To retrieve the historical source data again:
 
 ```bash
 python src/build_data.py
 ```
 
-Results are saved in the tables/ directory and visualizations are saved in the figures/ directory.
+### Output Locations
+
+- `data/raw/`: Original financial price data
+- `data/processed/`: Monthly ETF returns
+- `tables/`: Statistical results and portfolio performance
+- `figures/`: Financial and statistical visualizations
+- `report.md`: Complete research report
+
+All reported portfolio results are based on historical data and do not represent guaranteed future investment performance.
+
 
 
 ## Outputs
@@ -190,3 +200,36 @@ These asset classes may respond differently to economic conditions, interest rat
 ### Risk-Return Comparison
 
 ![Risk Return](figures/risk_return.png)
+### Robustness and Statistical Inference
+
+To evaluate the reliability of the empirical findings, additional robustness analyses are conducted.
+
+#### Estimation Window Sensitivity
+
+Alternative rolling estimation windows of 36, 60, and 84 months are examined to determine whether portfolio performance depends on the amount of historical data used to estimate expected returns and covariance matrices.
+All estimation windows are evaluated over the same out-of-sample testing period.
+
+#### Moving-Block Bootstrap
+
+A paired moving-block bootstrap is conducted using 5,000 replications and six-month blocks of monthly portfolio returns.
+The methodology estimates individual 95% confidence intervals for differences in portfolio volatility and Sharpe ratios.
+Matched observations are resampled across portfolios to preserve contemporaneous relationships between portfolio returns. Block resampling partially preserves serial dependence within the return series.
+
+A fixed random seed of 42 is used to ensure reproducibility.
+
+#### Market Stress Analysis
+
+Portfolio performance is evaluated during the February–March 2020 COVID-19 market decline and the 2022 monetary tightening environment. Cumulative returns and maximum drawdowns are compared to evaluate historical downside protection during these selected market environments.
+
+#### Transaction Cost Sensitivity
+
+Portfolio performance is evaluated under transaction cost assumptions of 0, 5, 10, and 25 basis points per dollar traded. This analysis determines whether the potential benefits of portfolio optimization remain economically meaningful after implementation costs.
+
+#### Investor Utility
+
+Mean-variance certainty-equivalent returns are calculated using risk-aversion coefficients of 1, 3, 5, and 10. This allows the project to evaluate portfolio preferences across different illustrative levels of investor risk aversion.
+
+## Full Research Report
+
+The complete empirical findings, economic interpretation, practical financial applications, robustness analysis, limitations, and conclusions are available in the [Full Research Report](report.md).
+
