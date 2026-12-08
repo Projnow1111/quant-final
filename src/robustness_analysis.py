@@ -37,15 +37,10 @@ try:
 
         pa.LOOKBACK = window
 
-        scenario_results, _ = pa.backtest(
-            pa.BASE_COST
-        )
-
-        # Compare all portfolios over
-        # the same testing period
-        scenario_results = scenario_results[
-            scenario_results["Date"] >= common_start
-        ].copy()
+       scenario_results, _ = pa.backtest(
+    pa.BASE_COST,
+    start_index=84
+)
 
         summary = pa.summarize(
             scenario_results
