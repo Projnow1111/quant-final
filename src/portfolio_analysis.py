@@ -117,7 +117,13 @@ def optimize_portfolio(history, strategy):
 # 4. OUT-OF-SAMPLE BACKTEST
 # ----------------------------------------
 
-def backtest(transaction_cost):
+def backtest(transaction_cost, start_index=None):
+
+    if start_index is None:
+        start_index = LOOKBACK
+
+    if start_index < LOOKBACK or start_index >= len(returns):
+        raise ValueError("Invalid backtest starting index.")):
 
     results = []
     weights_history = []
@@ -126,7 +132,7 @@ def backtest(transaction_cost):
         strategy: None for strategy in strategies
     }
 
-    for t in range(LOOKBACK, len(returns)):
+   for t in range(start_index, len(returns)):
 
         # Only use returns known before period t
         history = returns.iloc[t-LOOKBACK:t]
