@@ -32,15 +32,13 @@ original_lookback = pa.LOOKBACK
 common_start = pa.returns.index[84]
 
 try:
-
     for window in [36, 60, 84]:
-
         pa.LOOKBACK = window
 
-       scenario_results, _ = pa.backtest(
-    pa.BASE_COST,
-    start_index=84
-)
+        scenario_results, _ = pa.backtest(
+            pa.BASE_COST,
+            start_index=84
+        )
 
         summary = pa.summarize(
             scenario_results
@@ -51,13 +49,11 @@ try:
         )
 
         summary["Estimation Window (Months)"] = window
-
         summary["Testing Start"] = common_start
 
         window_results.append(summary)
 
 finally:
-
     pa.LOOKBACK = original_lookback
 
 window_table = pd.concat(

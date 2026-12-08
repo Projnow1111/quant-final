@@ -123,7 +123,7 @@ def backtest(transaction_cost, start_index=None):
         start_index = LOOKBACK
 
     if start_index < LOOKBACK or start_index >= len(returns):
-        raise ValueError("Invalid backtest starting index.")):
+        raise ValueError("Invalid backtest starting index.")
 
     results = []
     weights_history = []
@@ -132,7 +132,7 @@ def backtest(transaction_cost, start_index=None):
         strategy: None for strategy in strategies
     }
 
-   for t in range(start_index, len(returns)):
+    for t in range(start_index, len(returns)):
 
         # Only use returns known before period t
         history = returns.iloc[t-LOOKBACK:t]
