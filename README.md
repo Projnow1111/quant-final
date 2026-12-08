@@ -30,23 +30,15 @@ Run these commands from the repository root:
 
 ## Validation
 
-We recalculated SPY's January 2010 return using the adjusted closing prices
-for December 31, 2009 and January 29, 2010. The result was −3.6343%,
-matching the first SPY return in the processed file.
+We recalculated SPY's January 2010 return using the adjusted closing pricesfor December 31, 2009 and January 29, 2010. The result was −3.6343%,matching the first SPY return in the processed file.
 
 ## Data Selection and Justification
 
-Historical adjusted closing prices were obtained from 
-Yahoo Finance using the `yfinance` Python library. 
-The sample covers January 2010 through December 2025, 
-providing 192 monthly return observations for each of 
-the nine selected exchange-traded funds (ETFs), 
-totaling 1,728 individual ETF return observations.
+Historical adjusted closing prices were obtained from Yahoo Finance using the `yfinance` Python library. The sample covers January 2010 through December 2025, providing 192 monthly return observations for each of the nine selected exchange-traded funds (ETFs), totaling 1,728 individual ETF return observations.
 
 ### ETF Selection
 
-The ETFs were selected to represent distinct asset 
-classes and sources of financial risk:
+The ETFs were selected to represent distinct asset classes and sources of financial risk:
 
 | ETF | Asset Class | Reason for Inclusion |
 | --- | --- | --- |
@@ -62,10 +54,7 @@ classes and sources of financial risk:
 
 ### Data Processing
 
-Adjusted closing prices are used to account for 
-applicable distributions and corporate actions. 
-Monthly returns are calculated using the last 
-available trading price of each month.
+Adjusted closing prices are used to account for applicable distributions and corporate actions. Monthly returns are calculated using the last available trading price of each month.
 
 Monthly returns are calculated as:
 
@@ -79,41 +68,86 @@ Where:
 - $P_{i,t}$ = Adjusted closing price at the end of month t
 - $P_{i,t-1}$ = Adjusted closing price at the end of the previous month
 
-December 2009 price data is included to calculate 
-the first monthly return in January 2010.
+December 2009 price data is included to calculate the first monthly return in January 2010.
 
 ### Sample Period Justification
 
-The selected sample includes periods of economic 
-expansion, market downturns, the COVID-19 pandemic, 
-inflationary pressures, and changing monetary policy. 
-These different market environments provide a useful 
-setting for evaluating portfolio diversification and 
-risk-adjusted performance.
+The selected sample includes periods of economic expansion, market downturns, the COVID-19 pandemic, inflationary pressures, and changing monetary policy. These different market environments provide a useful setting for evaluating portfolio diversification and risk-adjusted performance.
 
-The 16-year sample also provides sufficient historical 
-observations to estimate asset correlations, expected 
-returns, and covariance matrices while allowing for 
-out-of-sample portfolio testing.
+The 16-year sample also provides sufficient historical observations to estimate asset correlations, expected returns, and covariance matrices while allowing for out-of-sample portfolio testing.
 
 ### Relevance to the Research Question
 
-The selected ETFs allow the project to evaluate 
-whether allocating investments beyond U.S. equities 
-can reduce portfolio risk for a risk-averse investor.
+The selected ETFs allow the project to evaluate whether allocating investments beyond U.S. equities can reduce portfolio risk for a risk-averse investor.
 
-SPY serves as the concentrated U.S. equity benchmark, 
-while the remaining ETFs provide exposure to 
-international equities, government bonds, corporate 
-bonds, gold, and commodities.
+SPY serves as the concentrated U.S. equity benchmark, while the remaining ETFs provide exposure to international equities, government bonds, corporate bonds, gold, and commodities.
 
-These asset classes may respond differently to 
-economic conditions, interest rate changes, inflation, 
-and market uncertainty. Combining them allows the 
-project to investigate whether diversification reduces 
-portfolio volatility and whether optimized allocations 
-improve risk-adjusted performance after transaction 
-costs.
+These asset classes may respond differently to economic conditions, interest rate changes, inflation, and market uncertainty. Combining them allows the project to investigate whether diversification reduces 
+portfolio volatility and whether optimized allocations improve risk-adjusted performance after transaction costs.
+
+### Data Sources
+
+- **Primary data source:** [Yahoo Finance](https://finance.yahoo.com/)
+- **Data collection method:** [yfinance Python Library](https://pypi.org/project/yfinance/)
+- **Return frequency:** Monthly
+- **Sample period:** January 2010 - December 2025
+- **Number of ETFs:** 9
+- **Observations per ETF:** 192
+- **Total return observations:** 1,728
+
+## Data Selection and Justification
+
+Historical adjusted closing prices were obtained from Yahoo Finance using the `yfinance` Python library. The sample covers January 2010 through December 2025, providing 192 monthly return observations for each of the nine selected exchange-traded funds (ETFs), totaling 1,728 individual ETF return observations.
+
+### ETF Selection
+
+The ETFs were selected to represent distinct asset classes and sources of financial risk:
+
+| ETF | Asset Class | Reason for Inclusion |
+| --- | --- | --- |
+| SPY | U.S. equities | Domestic equity benchmark |
+| EFA | Developed international equities | Geographic diversification |
+| EEM | Emerging market equities | Exposure to emerging economies |
+| IEF | Intermediate-term Treasury bonds | Interest rate exposure and portfolio stability |
+| TLT | Long-term Treasury bonds | Long-duration interest rate exposure |
+| LQD | Investment-grade corporate bonds | Corporate credit exposure |
+| HYG | High-yield corporate bonds | Higher-risk credit exposure |
+| GLD | Gold | Alternative asset diversification |
+| DBC | Commodities | Commodity and inflation-sensitive exposure |
+
+### Data Processing
+
+Adjusted closing prices are used to account for applicable distributions and corporate actions. 
+Monthly returns are calculated using the last available trading price of each month.
+
+Monthly returns are calculated as:
+
+$$
+R_{i,t} = \frac{P_{i,t}}{P_{i,t-1}} - 1
+$$
+
+Where:
+
+- $R_{i,t}$ = Monthly return of ETF i in month t
+- $P_{i,t}$ = Adjusted closing price at the end of month t
+- $P_{i,t-1}$ = Adjusted closing price at the end of the previous month
+
+December 2009 price data is included to calculate the first monthly return in January 2010.
+
+### Sample Period Justification
+
+The selected sample includes periods of economic expansion, market downturns, the COVID-19 pandemic, inflationary pressures, and changing monetary policy. 
+These different market environments provide a useful setting for evaluating portfolio diversification and risk-adjusted performance.
+
+The 16-year sample also provides sufficient historical observations to estimate asset correlations, expected returns, and covariance matrices while allowing for out-of-sample portfolio testing.
+
+### Relevance to the Research Question
+
+The selected ETFs allow the project to evaluate whether allocating investments beyond U.S. equities can reduce portfolio risk for a risk-averse investor.
+
+SPY serves as the concentrated U.S. equity benchmark, while the remaining ETFs provide exposure to international equities, government bonds, corporate bonds, gold, and commodities.
+
+These asset classes may respond differently to economic conditions, interest rate changes, inflation, and market uncertainty. Combining them allows the project to investigate whether diversification reduces portfolio volatility and whether optimized allocations improve risk-adjusted performance after transaction costs.
 
 ### Data Sources
 
