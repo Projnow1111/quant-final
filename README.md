@@ -1,5 +1,9 @@
 # BMGT347 Multi-Asset Allocation and Portfolio Construction
 
+## Team Members
+
+Karleigh Mullineaux, Katherine Dodge, Chubing Fang 
+
 ## Primary Research Question
 
 Can multi-asset allocation reduce risk for a risk-averse investor concentrated in U.S. securities, and do optimized portfolios improve on simple diversification after costs?
